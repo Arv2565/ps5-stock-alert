@@ -289,13 +289,16 @@ def run_once(cfg: dict, verbose: bool = False) -> None:
     remind_s = int(cfg.get("remind_every_minutes", 30)) * 60
     fail_alert_after = int(cfg.get("alert_if_failing_runs", 12))
 
+    # PS5_SITES=flipkart limits a run to some sites (Amazon blocks GitHub's servers)
+    sites = {s.strip() for s in os.environ.get("PS5_SITES", "amazon,flipkart").split(",") if s.strip()}
+
     products = []
     for p in cfg.get("products", []):
-        if p.get("enabled", True):
+        if p.get("enabled", True) and site_of(p["url"]) in sites:
             products.append({**p, "site": site_of(p["url"])})
 
     disc = cfg.get("flipkart_discovery", {})
-    if disc.get("enabled", True):
+    if disc.get("enabled", True) and "flipkart" in sites:
         try:
             known = {canon(p["url"]) for p in products}
             for d in discover_flipkart(

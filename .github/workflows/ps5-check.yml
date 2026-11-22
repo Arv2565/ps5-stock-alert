@@ -28,6 +28,8 @@ jobs:
         run: python3 ps5_stock_alert.py -v
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Amazon shows a bot check to GitHub's servers, so only Flipkart is checked here
+          PS5_SITES: flipkart
 
       - name: Save state
         if: always()
