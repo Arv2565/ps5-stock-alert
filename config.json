@@ -1,0 +1,38 @@
+{
+  "max_price": 75000,
+  "remind_every_minutes": 30,
+  "alert_if_failing_runs": 12,
+  "daily_heartbeat_hour_ist": 9,
+
+  "notifications": {
+    "macos": true,
+    "macos_sound": "Glass",
+    "open_browser": true,
+    "speak": false,
+    "ntfy_topic": "",
+    "ntfy_server": "https://ntfy.sh"
+  },
+
+  "products": [
+    { "name": "Amazon - PS5 Slim Disc Edition 1TB",
+      "url": "https://www.amazon.in/dp/B0GNMKL3VP" },
+    { "name": "Amazon - PS5 Digital (slim) + 2 DualSense bundle",
+      "url": "https://www.amazon.in/dp/B0F21P588R", "max_price": 85000 },
+    { "name": "Amazon - PS5 Slim Disc + Ant Esports Dock bundle",
+      "url": "https://www.amazon.in/dp/B0FF9NT3PC" },
+    { "name": "Amazon - PS5 Digital (slim) + Ant Esports Dock bundle",
+      "url": "https://www.amazon.in/dp/B0FF9PX65F" },
+    { "name": "Flipkart - PS5 1TB Disc (CFI-2116A01Y) + Astro's Playroom",
+      "url": "https://www.flipkart.com/sony-ps5-console-cfi-2116a01y-1-tb-astros-playroom/p/itm7f272655aeabf" },
+    { "name": "Flipkart - PS5 Digital 825GB (CFI-2116B01Y) + Astro's Playroom",
+      "url": "https://www.flipkart.com/sony-ps5-console-digital-cfi-2116b01y-825-gb-astros-playroom/p/itme79e679e3c01f" }
+  ],
+
+  "flipkart_discovery": {
+    "enabled": true,
+    "query": "ps5 console",
+    "include_regex": "^sony-.*(ps5|playstation-?5).*console",
+    "exclude_regex": "controller|dualsense|cover|stand|skin|portal|drive|game-",
+    "max_listings": 8
+  }
+}
